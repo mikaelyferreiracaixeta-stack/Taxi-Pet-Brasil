@@ -1,5 +1,5 @@
 /* IMPORTANTE: O @import deve sempre ficar na primeira linha do arquivo */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+@import url('https://googleapis.com');
 
 :root {
   /* Cores Principais do Projeto */
@@ -8,19 +8,17 @@
   --secondary: rgb(5, 28, 128);
   
   /* Versões corrigidas com tons de azul e neutros */
-  --dark: #2c3e50;           /* Azul escuro sóbrio para textos principais */
-  --white: #f0f8ff;          /* Azul Alice Blue (fundo de cards e caixas claras) */
-  --pure-white: #ffffff;     /* Branco absoluto para textos e contrastes */
-  --border: #d0e4f5;         /* Azul claro suave para linhas e bordas */
-  --light: #f4f8fb;          /* Fundo geral da página */
-
+  --dark: #2c3e50; /* Azul escuro sóbrio para textos principais */
+  --white: #f0f8ff; /* Azul Alice Blue (fundo de cards e caixas claras) */
+  --pure-white: #ffffff; /* Branco absoluto para textos e contrastes */
+  --border: #d0e4f5; /* Azul claro suave para linhas e bordas */
+  --light: #f4f8fb; /* Fundo geral da página */
+  
   /* Cores de Texto de Apoio */
   --text-muted: #666666;
   --text-label: #555555;
   --input-bg: #fafafa;
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
 
 * {
   margin: 0;
@@ -59,7 +57,7 @@ header {
 .logo {
   font-size: 1.5rem;
   font-weight: bold;
-  color: var(--pure-white); /* Corrigido para garantir contraste no header azul */
+  color: var(--pure-white);
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -68,21 +66,21 @@ header {
 
 .nav-links a {
   text-decoration: none;
-  color: var(--pure-white); /* Corrigido para leitura no fundo azul */
+  color: var(--pure-white);
   margin-left: 1.5rem;
   font-weight: 500;
   transition: color 0.3s;
 }
 
 .nav-links a:hover {
-  color: var(--secondary); /* Destaca ao passar o mouse */
+  color: var(--secondary);
 }
 
 /* Container do Formulário de Registro */
 .register-container {
   max-width: 550px;
   width: 100%;
-  margin: 3rem auto;
+  margin: 5rem auto 3rem auto; /* Formulário descido em relação ao topo */
   padding: 0 1.5rem;
   flex: 1;
 }

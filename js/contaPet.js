@@ -4,51 +4,74 @@ document.addEventListener("DOMContentLoaded", function() {
     const listaPetsContainer = document.getElementById("listaPetsContainer");
     const formNovoPet = document.getElementById("formNovoPet");
     const btnSair = document.getElementById("btnSair");
+    const btnToggleFormPet = document.getElementById("btnToggleFormPet");
+    const boxNovoPet = document.getElementById("boxNovoPet");
 
-    // 1. Verifica se o usuário está logado
-    const emailLogado = localStorage.getItem("usuarioLogado");
+    // 1. Verifica se o usuário está logado E se possui pelo menos 1 pet cadastrado
     const dadosTutor = JSON.parse(localStorage.getItem("usuarioTaxiPet"));
+    const listaPets = JSON.parse(localStorage.getItem("meusPets")) || [];
+    let emailLogado = localStorage.getItem("usuarioLogado");
 
+    if (!emailLogado && dadosTutor && dadosTutor.email) {
+        emailLogado = dadosTutor.email;
+        localStorage.setItem("usuarioLogado", emailLogado);
+    }
+
+    // Bloqueia se não estiver logado
     if (!emailLogado) {
-        alert("Você precisa fazer login para acessar seus pets!");
+        alert("Você precisa fazer login ou se cadastrar primeiro!");
         window.location.href = "login.html";
         return;
     }
 
-    // 2. Exibe os dados do Tutor no topo da página
-    if (dadosTutor && dadosTutor.email === emailLogado) {
-        boasVindasTutor.innerText = `Olá, ${dadosTutor.nome}!`;
-        dadosContatoTutor.innerText = `E-mail: ${dadosTutor.email} | WhatsApp: ${dadosTutor.whatsapp}`;
-    } else {
-        boasVindasTutor.innerText = "Olá, Tutor!";
-        dadosContatoTutor.innerText = `Conta conectada: ${emailLogado}`;
+    // Bloqueia se não houver nenhum pet cadastrado
+    if (listaPets.length === 0) {
+        alert("Você precisa cadastrar pelo menos um pet antes de acessar esta página!");
+        window.location.href = "cadastro.html";
+        return;
     }
 
-    // 3. Função para desenhar os cartões dos pets na tela
+    // 2. Exibe os dados do Tutor no menu lateral
+    if (dadosTutor && dadosTutor.email === emailLogado) {
+        boasVindasTutor.innerText = dadosTutor.nome;
+        dadosContatoTutor.innerText = dadosTutor.email;
+    } else {
+        boasVindasTutor.innerText = "Tutor";
+        dadosContatoTutor.innerText = emailLogado;
+    }
+
+    // Abre e fecha o formulário "+ Adicionar Pet"
+    if (btnToggleFormPet && boxNovoPet) {
+        btnToggleFormPet.addEventListener("click", function() {
+            boxNovoPet.style.display = boxNovoPet.style.display === "none" ? "block" : "none";
+        });
+    }
+
+    // 3. Desenha SOMENTE os cartões dos pets do usuário (mantendo o estilo azul do seu CSS)
     function renderizarPets() {
-        const listaPets = JSON.parse(localStorage.getItem("meusPets")) || [];
+        const petsSalvos = JSON.parse(localStorage.getItem("meusPets")) || [];
         listaPetsContainer.innerHTML = "";
 
-        if (listaPets.length === 0) {
-            listaPetsContainer.innerHTML = "<p style='color: #666;'>Nenhum pet cadastrado ainda. Use o formulário abaixo para adicionar o primeiro!</p>";
-            return;
-        }
-
-        listaPets.forEach(function(pet, index) {
+        petsSalvos.forEach(function(pet, index) {
             const card = document.createElement("div");
-            card.style.cssText = "background: #fff; border: 1px solid #ddd; border-top: 4px solid #28a745; border-radius: 8px; padding: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);";
+            card.className = "pet-item-card";
+            card.style.cssText = "border: 1px solid #ddd; padding: 15px; border-radius: 6px; margin-bottom: 15px; position: relative;";
 
             card.innerHTML = `
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <h3 style="margin: 0; color: #333;"><i class="fa-solid fa-paw" style="color: #28a745;"></i> ${pet.nome}</h3>
-                    <button onclick="removerPet(${index})" title="Remover Pet" style="background: none; border: none; color: #dc3545; cursor: pointer; font-size: 16px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                    <div class="pet-avatar" style="font-size: 30px; margin-bottom: 10px;"></div>
+                    <button onclick="removerPet(${index})" title="Remover Pet" style="background: rgba(255,255,255,0.2); border: none; color: #fff; padding: 5px 8px; border-radius: 4px; cursor: pointer;">
                         <i class="fa-solid fa-trash"></i>
                     </button>
                 </div>
-                <p style="margin: 5px 0; font-size: 14px;"><strong>Espécie/Raça:</strong> ${pet.especie}</p>
-                <p style="margin: 5px 0; font-size: 14px;"><strong>Porte:</strong> ${pet.porte}</p>
-                <p style="margin: 5px 0; font-size: 14px;"><strong>Temperamento:</strong> ${pet.temperamento}</p>
-                <p style="margin: 5px 0; font-size: 14px; color: #555;"><strong>Observações:</strong> ${pet.observacoes || "Nenhuma observação."}</p>
+                <div class="pet-details">
+                    <h4 style="margin: 0 0 5px 0; font-size: 18px;">${pet.nome}</h4>
+                    <p style="margin: 3px 0;"><strong>Espécie/Raça:</strong> ${pet.especie}</p>
+                    <p style="margin: 3px 0;"><strong>Porte:</strong> ${pet.porte}</p>
+                    <p style="margin: 3px 0;"><strong>Temperamento:</strong> ${pet.temperamento}</p>
+                    <p style="margin: 3px 0;"><strong>Alertas:</strong> ${pet.observacoes || "Nenhum"}</p>
+                    <span class="badge-status" style="background-color: #28a745; color: white; padding: 2px 6px; border-radius: 4px; font-size: 12px; display: inline-block; margin-top: 8px;">Ativo</span>
+                </div>
             `;
 
             listaPetsContainer.appendChild(card);
@@ -56,30 +79,39 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     // 4. Adiciona um novo pet à lista salva
-    formNovoPet.addEventListener("submit", function(evento) {
-        evento.preventDefault();
+    if (formNovoPet) {
+        formNovoPet.addEventListener("submit", function(evento) {
+            evento.preventDefault();
 
-        const novoPet = {
-            nome: document.getElementById("novoNomePet").value.trim(),
-            especie: document.getElementById("novaEspeciePet").value.trim(),
-            temperamento: document.getElementById("novoTemperamentoPet").value.trim(),
-            porte: document.getElementById("novoPortePet").value,
-            observacoes: document.getElementById("novasObservacoesPet").value.trim()
-        };
+            const novoPet = {
+                nome: document.getElementById("novoNomePet").value.trim(),
+                especie: document.getElementById("novaEspeciePet").value.trim(),
+                temperamento: document.getElementById("novoTemperamentoPet").value.trim(),
+                porte: document.getElementById("novoPortePet").value,
+                observacoes: document.getElementById("novasObservacoesPet").value.trim()
+            };
 
-        const listaAtual = JSON.parse(localStorage.getItem("meusPets")) || [];
-        listaAtual.push(novoPet);
-        localStorage.setItem("meusPets", JSON.stringify(listaAtual));
-
-        formNovoPet.reset();
-        renderizarPets();
-        alert(`${novoPet.nome} foi cadastrado com sucesso!`);
-    });
-
-    // 5. Função global para excluir um pet
-    window.removerPet = function(indice) {
-        if (confirm("Tem certeza que deseja remover este pet da sua lista?")) {
             const listaAtual = JSON.parse(localStorage.getItem("meusPets")) || [];
+            listaAtual.push(novoPet);
+            localStorage.setItem("meusPets", JSON.stringify(listaAtual));
+
+            formNovoPet.reset();
+            boxNovoPet.style.display = "none";
+            renderizarPets();
+            alert(`${novoPet.nome} foi cadastrado com sucesso!`);
+        });
+    }
+
+    // 5. Exclui um pet (mantendo pelo menos 1 obrigatório)
+    window.removerPet = function(indice) {
+        const listaAtual = JSON.parse(localStorage.getItem("meusPets")) || [];
+
+        if (listaAtual.length <= 1) {
+            alert("Você precisa manter pelo menos 1 pet cadastrado na sua conta!");
+            return;
+        }
+
+        if (confirm("Tem certeza que deseja remover este pet da sua lista?")) {
             listaAtual.splice(indice, 1);
             localStorage.setItem("meusPets", JSON.stringify(listaAtual));
             renderizarPets();
@@ -87,11 +119,13 @@ document.addEventListener("DOMContentLoaded", function() {
     };
 
     // 6. Botão Sair da Conta
-    btnSair.addEventListener("click", function() {
-        localStorage.removeItem("usuarioLogado");
-        window.location.href = "login.html";
-    });
+    if (btnSair) {
+        btnSair.addEventListener("click", function(e) {
+            e.preventDefault();
+            localStorage.removeItem("usuarioLogado");
+            window.location.href = "login.html";
+        });
+    }
 
-    // Carrega os pets na tela assim que a página abre
     renderizarPets();
 });

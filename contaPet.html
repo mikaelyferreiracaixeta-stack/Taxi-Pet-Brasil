@@ -14,9 +14,7 @@
 </head>
 <body>
 
-    <!-- ==========================================
-         CABEÇALHO & NAVEGAÇÃO PADRÃO
-         ========================================== -->
+    <!-- CABEÇALHO & NAVEGAÇÃO PADRÃO -->
     <header class="site-header">
         <nav class="area-navegacao">
             <a href="index.html" class="logo-link">
@@ -37,87 +35,84 @@
         </nav>
     </header>
 
-    <!-- ==========================================
-         PAINEL DO CLIENTE (DASHBOARD)
-         ========================================== -->
+    <!-- PAINEL DO CLIENTE (DASHBOARD) -->
     <div class="dashboard-container">
         
         <!-- Menu Lateral (Sidebar) -->
         <aside class="sidebar">
             <div class="profile-summary">
                 <div class="avatar"><i class="fa-solid fa-circle-user" style="font-size: 40px;"></i></div>
-                <h3>Maria Silva</h3>
-                <p>maria@email.com</p>
+                <!-- Preenchido automaticamente pelo JS com os dados do Tutor -->
+                <h3 id="boasVindasTutor">Carregando...</h3>
+                <p id="dadosContatoTutor"></p>
             </div>
             <ul class="sidebar-menu">
                 <li><a href="contaPet.html" class="active"><i class="fa-solid fa-paw"></i> Meus Pets</a></li>
                 <li><a href="agendamento.html"><i class="fa-solid fa-car"></i> Nova Corrida</a></li>
                 <li><a href="historico.html"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</a></li>
                 <li><a href="pagamento.html"><i class="fa-solid fa-wallet"></i> Formas de Pagamento</a></li>
-                <li><a href="index.html" style="color: #dc3545;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a></li>
+                <li><a href="#" id="btnSair" style="color: #dc3545;"><i class="fa-solid fa-right-from-bracket"></i> Sair</a></li>
             </ul>
         </aside>
 
         <!-- Área de Conteúdo Principal -->
         <main class="main-content">
             
-            <!-- Bloco 1: Meus Animais Cadastrados -->
             <section class="card">
                 <div class="card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                    <h2 class="card-title" style="margin: 0;"> Meus Pets Cadastrados</h2>
-                    <button class="btn-small" style="padding: 8px 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;" onclick="alert('Funcionalidade de cadastro de novo pet será aberta!')">+ Adicionar Pet</button>
+                    <h2 class="card-title" style="margin: 0;">Meus Pets Cadastrados</h2>
+                    <button id="btnToggleFormPet" class="btn-small" style="padding: 8px 12px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">+ Adicionar Pet</button>
+                </div>
+
+                <!-- Formulário Oculto para Adicionar Novo Pet -->
+                <div id="boxNovoPet" style="display: none; background: #f8f9fa; padding: 20px; border-radius: 8px; border: 1px solid #d0e4f5; margin-bottom: 25px;">
+                    <h3 style="margin-bottom: 15px; color: #2c3e50;">Cadastrar Novo Pet</h3>
+                    <form id="formNovoPet">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div>
+                                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Nome do Pet *</label>
+                                <input type="text" id="novoNomePet" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Espécie / Raça *</label>
+                                <input type="text" id="novaEspeciePet" placeholder="Ex: Cão / Poodle" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                            <div>
+                                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Porte *</label>
+                                <select id="novoPortePet" required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                                    <option value="">Selecione...</option>
+                                    <option value="Pequeno">Pequeno</option>
+                                    <option value="Médio">Médio</option>
+                                    <option value="Grande">Grande</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 5px; font-weight: bold;">Temperamento *</label>
+                                <input type="text" id="novoTemperamentoPet" placeholder="Ex: Dócil, Agitado..." required style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: bold;">Observações / Alertas</label>
+                            <input type="text" id="novasObservacoesPet" placeholder="Ex: Alergias, medicamentos..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                        <button type="submit" style="padding: 10px 18px; background-color: #07a0cf; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Salvar Pet</button>
+                    </form>
                 </div>
                 
-                <div class="pet-grid">
-                    <!-- Pet 1 (Labrador) -->
-                    <div class="pet-item-card" style="border: 1px solid #ddd; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
-                        <div class="pet-avatar" style="font-size: 30px; margin-bottom: 10px;"></div>
-                        <div class="pet-details">
-                            <h4 style="margin: 0 0 5px 0; font-size: 18px;">Thor</h4>
-                            <p style="margin: 3px 0;"><strong>Espécie/Raça:</strong> Cão / Labrador</p>
-                            <p style="margin: 3px 0;"><strong>Porte/Peso:</strong> Grande / 32kg</p>
-                            <p style="margin: 3px 0;"><strong>Temperamento:</strong> Dócil</p>
-                            <p style="margin: 3px 0; color: #dc3545;"><strong>Alertas:</strong> Alergia a picada de pulga</p>
-                            <span class="badge-status" style="background-color: #28a745; color: white; padding: 2px 6px; border-radius: 4px; font-size: 12px;">Ativo</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Pet 2 (Siamês) -->
-                    <div class="pet-item-card" style="border: 1px solid #ddd; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
-                        <div class="pet-avatar" style="font-size: 30px; margin-bottom: 10px;"></div>
-                        <div class="pet-details">
-                            <h4 style="margin: 0 0 5px 0; font-size: 18px;">Luna</h4>
-                            <p style="margin: 3px 0;"><strong>Espécie/Raça:</strong> Gato / Siamês</p>
-                            <p style="margin: 3px 0;"><strong>Porte/Peso:</strong> Pequeno / 4kg</p>
-                            <p style="margin: 3px 0;"><strong>Temperamento:</strong> Ansioso (Medo de barulho)</p>
-                            <p style="margin: 3px 0; color: #6c757d;"><strong>Alertas:</strong> Nenhum</p>
-                            <span class="badge-status" style="background-color: #28a745; color: white; padding: 2px 6px; border-radius: 4px; font-size: 12px;">Ativo</span>
-                        </div>      
-                    </div>
-                    
-                    <!-- Pet 3 (Angorá) -->
-                    <div class="pet-item-card" style="border: 1px solid #ddd; padding: 15px; border-radius: 6px; margin-bottom: 15px;">
-                        <div class="pet-avatar" style="font-size: 30px; margin-bottom: 10px;"></div>
-                        <div class="pet-details">
-                            <h4 style="margin: 0 0 5px 0; font-size: 18px;">Baleia</h4>
-                            <p style="margin: 3px 0;"><strong>Espécie/Raça:</strong> Coelho / Angorá</p>
-                            <p style="margin: 3px 0;"><strong>Porte/Peso:</strong> Pequeno / 2kg</p>
-                            <p style="margin: 3px 0;"><strong>Temperamento:</strong> Arisco</p>
-                            <p style="margin: 3px 0; color: #6c757d;"><strong>Alertas:</strong> Tratamento de otite pendente</p>
-                            <span class="badge-status" style="background-color: #dc3545; color: white; padding: 2px 6px; border-radius: 4px; font-size: 12px;">Inativo</span>
-                        </div>
-                    </div>
-                </div>
+                <!-- O JavaScript vai desenhar SOMENTE os pets do usuário aqui dentro -->
+                <div class="pet-grid" id="listaPetsContainer"></div>
             </section>
+
         </main>
     </div>
 
-    <!-- ==========================================
-         RODAPÉ PADRÃO
-         ========================================== -->
+    <!-- RODAPÉ PADRÃO -->
     <footer class="site-footer">
         <p>&copy; 2026 Táxi Pet Brasil. Todos os direitos reservados.</p>
     </footer>
+
     <script src="js/contaPet.js"></script>
 </body>
 </html>

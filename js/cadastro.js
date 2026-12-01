@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // 1. Máscara automática para CPF (000.000.000-00)
     if (inputCpf) {
         inputCpf.addEventListener("input", function(e) {
-            let valor = e.target.value.replace(/\D/g, ""); // Remove tudo que não é número
+            let valor = e.target.value.replace(/\D/g, "");
             if (valor.length > 11) valor = valor.slice(0, 11);
             
             valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function() {
     // 2. Máscara automática para WhatsApp ((61) 99999-9999)
     if (inputWhatsapp) {
         inputWhatsapp.addEventListener("input", function(e) {
-            let valor = e.target.value.replace(/\D/g, ""); // Remove tudo que não é número
+            let valor = e.target.value.replace(/\D/g, "");
             if (valor.length > 11) valor = valor.slice(0, 11);
             
             valor = valor.replace(/^(\d{2})(\d)/g, "($1) $2");
@@ -33,7 +33,6 @@ document.addEventListener("DOMContentLoaded", function() {
     // 3. Envio e validação do formulário
     if (formCadastro) {
         formCadastro.addEventListener("submit", function(evento) {
-            // Impede o navegador de dar erro de POST ao enviar
             evento.preventDefault();
 
             // Captura os dados do Tutor
@@ -44,37 +43,47 @@ document.addEventListener("DOMContentLoaded", function() {
             const senha = document.getElementById("senha").value;
             const confirmaSenha = document.getElementById("confirma-senha").value;
 
-            // Valida se o CPF tem os 11 dígitos completos (14 caracteres com pontos e traço)
+            // Validações do Tutor
             if (cpf.length < 14) {
                 alert("Por favor, preencha o CPF completo com 11 números.");
                 inputCpf.focus();
                 return;
             }
 
-            // Valida o tamanho mínimo da senha
             if (senha.length < 6) {
                 alert("A senha deve ter no mínimo 6 caracteres.");
                 document.getElementById("senha").focus();
                 return;
             }
 
-            // Valida se as duas senhas são iguais
             if (senha !== confirmaSenha) {
-                alert("As senhas digitadas não conferem! Digite a mesma senha nos dois campos.");
+                alert("As senhas digitadas não conferem!");
                 document.getElementById("confirma-senha").focus();
                 return;
             }
 
             // Captura os dados do Primeiro Pet
+            const nomePet = document.getElementById("nome-pet").value.trim();
+            const especiePet = document.getElementById("especie-pet").value.trim();
+            const temperamentoPet = document.getElementById("temperamento-pet").value.trim();
+            const portePet = document.getElementById("porte-pet").value;
+            const observacoesPet = document.getElementById("observacoes-pet").value.trim();
+
+            // NOVA VALIDAÇÃO: Obriga a preencher os dados do pet antes de concluir
+            if (!nomePet || !especiePet || !temperamentoPet || !portePet) {
+                alert("Para concluir o cadastro, é obrigatório preencher todos os dados do seu primeiro pet!");
+                document.getElementById("nome-pet").focus();
+                return;
+            }
+
             const primeiroPet = {
-                nome: document.getElementById("nome-pet").value.trim(),
-                especie: document.getElementById("especie-pet").value.trim(),
-                temperamento: document.getElementById("temperamento-pet").value.trim(),
-                porte: document.getElementById("porte-pet").value,
-                observacoes: document.getElementById("observacoes-pet").value.trim()
+                nome: nomePet,
+                especie: especiePet,
+                temperamento: temperamentoPet,
+                porte: portePet,
+                observacoes: observacoesPet
             };
 
-            // Monta o objeto do Tutor
             const dadosTutor = {
                 nome: nome,
                 email: email,
@@ -83,14 +92,13 @@ document.addEventListener("DOMContentLoaded", function() {
                 senha: senha
             };
 
-            // Salva no navegador (conectado com login.html e contaPet.html)
+            // Salva Tutor, Pet e ativa a sessão
             localStorage.setItem("usuarioTaxiPet", JSON.stringify(dadosTutor));
             localStorage.setItem("meusPets", JSON.stringify([primeiroPet]));
+            localStorage.setItem("usuarioLogado", email);
 
-            // Mostra mensagem de sucesso e redireciona para o login
-            alert("Cadastro realizado com sucesso! Faça seu login para continuar.");
-            window.location.href = "login.html";
+            alert("Cadastro do tutor e do pet realizado com sucesso!");
+            window.location.href = "contaPet.html";
         });
     }
 });
-
