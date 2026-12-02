@@ -1,3 +1,6 @@
+/* ==========================================================================
+   CONFIGURAÇÕES GERAIS E PALETA DE CORES (CONTA PET / DASHBOARD)
+   ========================================================================== */
 @import url('https://googleapis.com');
 
 :root {
@@ -5,11 +8,11 @@
     --primary-hover: rgb(65, 125, 214);
     --secondary: rgb(5, 28, 128);
     
-    /* Versões corrigidas com tons de azul: */
-    --dark: #2c3e50;       /* Um azul bem escuro/sóbrio para o texto não sumir */
-    --white: #f0f8ff;      /* Azul "Alice Blue" (um branco com toque azulado bem claro) */
-    --border: #d0e4f5;     /* Um azul claro suave ideal para linhas e bordas */
-    --light: #f4f8fb;      /* Fundo geral da página */
+    --dark: #2c3e50;
+    --white: #f0f8ff;
+    --pure-white: #ffffff;
+    --border: #d0e4f5;
+    --light: #f4f8fb;
 }
 
 * {
@@ -21,6 +24,7 @@
 
 html, body {
     height: 100%;
+    overflow-x: hidden;
 }
 
 body {
@@ -32,64 +36,27 @@ body {
     min-height: 100vh;
 }
 
-header {
-    background-color: var(--primary);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    padding: 1rem 2rem;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    width: 100%;
-}
-
-.nav-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: var(--white);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: var(--white);
-    margin-left: 1.5rem;
-    font-weight: 500;
-    transition: color 0.3s;
-}
-
-.nav-links a:hover, .nav-links a.active {
-    color: var(--secondary);
-}
-
-/* Margem superior aumentada para descer todo o campo de informações */
+/* ==========================================================================
+   CONTAINER PRINCIPAL DO PAINEL (SIDEBAR + CONTEÚDO)
+   ========================================================================== */
 .dashboard-container {
     max-width: 1200px;
     width: 100%;
-    margin: 4.5rem auto 2rem auto !important;
-    padding: 0 1rem;
+    margin: 120px auto 2.5rem auto !important;
+    padding: 0 1.25rem;
     display: grid;
     grid-template-columns: 280px 1fr;
     gap: 2rem;
-    flex: 1; /* Faz a área principal expandir e empurrar o rodapé para baixo */
+    flex: 1;
 }
 
-/* Menu Lateral */
+/* Menu Lateral (Perfil do Tutor) */
 .sidebar {
-    background-color: var(--white);
-    border-radius: 8px;
-    padding: 2.5rem 1.5rem 1.5rem 1.5rem !important;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    background-color: var(--pure-white);
+    border-radius: 12px;
+    padding: 2rem 1.5rem 1.5rem 1.5rem !important;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     height: fit-content;
 }
 
@@ -101,7 +68,6 @@ header {
     margin-bottom: 1.5rem;
 }
 
-/* Bolinha de perfil corrigida com contraste e borda */
 .avatar {
     width: 80px !important;
     height: 80px !important;
@@ -125,7 +91,7 @@ header {
 }
 
 .profile-summary h3 {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     color: var(--dark);
 }
 
@@ -142,38 +108,48 @@ header {
     display: flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.75rem 1rem;
+    padding: 0.8rem 1rem;
     color: var(--dark);
     text-decoration: none;
-    border-radius: 5px;
+    border-radius: 8px;
     font-weight: 500;
     margin-bottom: 0.5rem;
     transition: background-color 0.3s, color 0.3s;
 }
 
-.sidebar-menu li a:hover, .sidebar-menu li a.active {
+.sidebar-menu li a:hover, 
+.sidebar-menu li a.active {
     background-color: var(--border);
     color: var(--primary);
 }
 
-/* Painel de Conteúdo Principal */
+/* ==========================================================================
+   PAINEL DE CONTEÚDO PRINCIPAL
+   ========================================================================== */
 .main-content {
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    margin-top: 0 !important;
+    padding: 0 !important;
+    width: 100%;
 }
 
 .card {
-    background-color: var(--white);
-    border-radius: 8px;
+    background-color: var(--pure-white);
+    border-radius: 12px;
     padding: 2rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    width: 100%;
 }
 
 .card-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     border-bottom: 1px solid var(--border);
     padding-bottom: 1rem;
     margin-bottom: 1.5rem;
@@ -181,7 +157,7 @@ header {
 
 .card-title {
     font-size: 1.3rem;
-    color: var(--dark);
+    color: var(--secondary);
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -190,32 +166,35 @@ header {
 /* Lista de Pets Cadastrados */
 .pet-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
 }
 
 .pet-item-card {
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 1.25rem;
     display: flex;
+    align-items: center;
     gap: 1rem;
     position: relative;
-    background-color: #0084ff;
-    color: var(--white);
+    background: linear-gradient(135deg, #0084ff, #0066cc);
+    color: var(--pure-white);
+    box-shadow: 0 4px 12px rgba(0, 132, 255, 0.2);
 }
 
 .pet-avatar {
     width: 60px;
     height: 60px;
     min-width: 60px;
-    background-color: #006af5;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.5);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.8rem;
-    color: var(--white);
+    color: var(--pure-white);
     overflow: hidden;
 }
 
@@ -227,8 +206,8 @@ header {
 
 .pet-details h4 {
     font-size: 1.1rem;
-    margin-bottom: 0.2rem;
-    color: var(--white);
+    margin-bottom: 0.25rem;
+    color: var(--pure-white);
 }
 
 .pet-details p {
@@ -240,61 +219,74 @@ header {
 .badge-status {
     display: inline-block;
     font-size: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 10px;
-    font-weight: 600;
-    background-color: var(--white);
+    padding: 0.25rem 0.7rem;
+    border-radius: 50px;
+    font-weight: 700;
+    background-color: var(--pure-white);
     color: var(--secondary);
     margin-top: 0.4rem;
 }
 
-/* Histórico de Corridas */
+/* Histórico de Corridas (Tabela) */
 .table-responsive {
     width: 100%;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .data-table {
     width: 100%;
+    min-width: 520px; /* Garante que a tabela deslize para o lado no celular sem espremer */
     border-collapse: collapse;
     text-align: left;
     font-size: 0.95rem;
 }
 
-.data-table th, .data-table td {
-    padding: 0.75rem 1rem;
+.data-table th, 
+.data-table td {
+    padding: 0.85rem 1rem;
     border-bottom: 1px solid var(--border);
 }
 
 .data-table th {
     background-color: #0f4994;
     font-weight: 600;
-    color: var(--white);
+    color: var(--pure-white);
 }
 
 .status-pill {
     display: inline-block;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
     font-size: 0.8rem;
     font-weight: 600;
 }
 
-.status-pill.concluido { background-color: #e8f5e9; color: var(--primary); }
-.status-pill.agendado { background-color: #fff3e0; color: var(--secondary); }
+.status-pill.concluido { 
+    background-color: #e8f5e9; 
+    color: #1b5e20; 
+}
+
+.status-pill.agendado { 
+    background-color: #fff3e0; 
+    color: #e65100; 
+}
 
 /* Botões */
 .btn-small {
     background-color: var(--primary);
-    color: var(--white);
+    color: var(--pure-white);
     border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
+    padding: 0.65rem 1.2rem;
+    border-radius: 8px;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
-    font-size: 0.85rem;
-    transition: background-color 0.3s;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.3s, transform 0.15s;
 }
 
 .btn-small:hover {
@@ -303,41 +295,119 @@ header {
 
 .btn-secondary-outline {
     background-color: transparent;
-    border: 1px solid var(--secondary);
+    border: 1.5px solid var(--secondary);
     color: var(--secondary);
 }
 
 .btn-secondary-outline:hover {
     background-color: var(--secondary);
-    color: var(--white);
+    color: var(--pure-white);
 }
 
-/* Rodapé colado na base da tela */
-footer {
+/* Rodapé */
+footer,
+.site-footer {
     background-color: var(--dark);
-    color: var(--white);
+    color: var(--pure-white);
     text-align: center;
-    padding: 1.5rem 1rem;
+    padding: 1.75rem 1rem;
     margin-top: auto;
     width: 100%;
 }
 
-/* Responsividade */
+/* ==========================================================================
+   RESPONSIVIDADE (TABLETS E CELULARES)
+   ========================================================================== */
+@media (max-width: 1120px) {
+    .dashboard-container {
+        margin-top: 2rem !important;
+    }
+}
+
 @media (max-width: 900px) {
     .dashboard-container {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    /* Transforma o menu lateral em botões horizontais no celular */
+    .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .sidebar-menu li a {
+        margin-bottom: 0;
+        padding: 0.65rem 1rem;
+        background-color: var(--light);
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Botões do menu principal no topo alinhados na mesma linha */
+    .menu-header {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 10px !important;
+        padding: 8px 15px 12px 15px !important;
+        scrollbar-width: none;
+    }
+
+    .menu-header::-webkit-scrollbar {
+        display: none;
+    }
+
+    .menu-header li {
+        flex-shrink: 0 !important;
+    }
+
+    .menu-header .icones {
+        background-color: rgba(255, 255, 255, 0.22) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.45) !important;
+        border-radius: 50px !important;
+        padding: 10px 18px !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+    }
+
+    .btn-small {
+        border-radius: 50px;
+        padding: 0.75rem 1.3rem;
     }
 }
 
 @media (max-width: 600px) {
-    .nav-container {
-        flex-direction: column;
-        gap: 1rem;
+    .dashboard-container {
+        margin: 1.25rem auto 2rem auto !important;
+        padding: 0 0.85rem;
     }
-    .nav-links a {
-        margin: 0 0.5rem;
+
+    .sidebar {
+        padding: 1.5rem 1rem !important;
     }
+
     .card {
         padding: 1.25rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .card-title {
+        justify-content: center;
+    }
+
+    .btn-small {
+        justify-content: center;
+        width: 100%;
     }
 }

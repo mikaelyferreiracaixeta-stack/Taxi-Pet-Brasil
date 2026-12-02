@@ -8,11 +8,11 @@
   --secondary: rgb(5, 28, 128);
   
   /* Versões corrigidas com tons de azul e neutros */
-  --dark: #2c3e50; /* Azul escuro sóbrio para textos principais */
-  --white: #f0f8ff; /* Azul Alice Blue (fundo de cards e caixas claras) */
-  --pure-white: #ffffff; /* Branco absoluto para textos e contrastes */
-  --border: #d0e4f5; /* Azul claro suave para linhas e bordas */
-  --light: #f4f8fb; /* Fundo geral da página */
+  --dark: #2c3e50;
+  --white: #f0f8ff;
+  --pure-white: #ffffff;
+  --border: #d0e4f5;
+  --light: #f4f8fb;
   
   /* Cores de Texto de Apoio */
   --text-muted: #666666;
@@ -34,53 +34,14 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-}
-
-/* Header & Navegação */
-header {
-  background-color: var(--primary);
-  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-  padding: 1rem 2rem;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.nav-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: var(--pure-white);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--pure-white);
-  margin-left: 1.5rem;
-  font-weight: 500;
-  transition: color 0.3s;
-}
-
-.nav-links a:hover {
-  color: var(--secondary);
+  overflow-x: hidden;
 }
 
 /* Container do Formulário de Registro */
 .register-container {
-  max-width: 550px;
+  max-width: 720px;
   width: 100%;
-  margin: 5rem auto 3rem auto; /* Formulário descido em relação ao topo */
+  margin: 130px auto 3rem auto;
   padding: 0 1.5rem;
   flex: 1;
 }
@@ -88,26 +49,45 @@ header {
 .register-box {
   background-color: var(--white);
   padding: 2.5rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--primary);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
 }
 
 .register-box h1 {
   text-align: center;
-  font-size: 1.8rem;
-  color: var(--dark);
+  font-size: 1.9rem;
+  color: var(--secondary);
   margin-bottom: 0.5rem;
 }
 
-.register-box p {
+.register-box > p {
   text-align: center;
   color: var(--text-muted);
   font-size: 0.95rem;
   margin-bottom: 2rem;
 }
 
+.secao-titulo {
+  font-size: 1.15rem;
+  color: var(--dark);
+  padding-bottom: 6px;
+  margin: 1.5rem 0 1.2rem 0;
+  border-bottom: 2px solid var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.secao-titulo.pet {
+  border-bottom-color: #25D366;
+  margin-top: 2rem;
+}
+
 .form-group {
   margin-bottom: 1.25rem;
+  width: 100%;
 }
 
 .form-row {
@@ -116,7 +96,7 @@ header {
   gap: 1rem;
 }
 
-label {
+.register-box label {
   display: block;
   margin-bottom: 0.4rem;
   font-weight: 500;
@@ -124,31 +104,34 @@ label {
   color: var(--dark);
 }
 
-input[type="text"],
-input[type="email"],
-input[type="tel"],
-input[type="password"] {
+.register-box input[type="text"],
+.register-box input[type="email"],
+.register-box input[type="tel"],
+.register-box input[type="password"],
+.register-box select {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  font-size: 1rem;
+  padding: 0.8rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px; /* Evita zoom automático no celular */
   color: var(--dark);
   background-color: var(--input-bg);
   transition: border-color 0.3s, background-color 0.3s;
 }
 
-input:focus {
+.register-box input:focus,
+.register-box select:focus {
   outline: none;
   border-color: var(--primary);
   background-color: var(--pure-white);
+  box-shadow: 0 0 0 3px rgba(7, 160, 207, 0.15);
 }
 
 /* Checkbox de Termos e Condições */
 .terms-group {
-  display: flex;
+  display: flex !important;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 0.6rem;
   margin-top: 1.5rem;
   margin-bottom: 1.5rem;
   cursor: pointer;
@@ -156,8 +139,12 @@ input:focus {
   color: var(--text-label);
 }
 
-.terms-group input {
+.terms-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
   margin-top: 0.2rem;
+  accent-color: var(--primary);
+  flex-shrink: 0;
 }
 
 .terms-group a {
@@ -172,17 +159,20 @@ input:focus {
 
 /* Botões e Links de Transição */
 .btn-register {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
   background-color: var(--primary);
   color: var(--pure-white);
   border: none;
   padding: 1rem;
-  border-radius: 5px;
+  border-radius: 8px;
   font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, transform 0.15s;
 }
 
 .btn-register:hover {
@@ -207,27 +197,82 @@ input:focus {
 }
 
 /* Rodapé */
-footer {
+footer,
+.site-footer {
   background-color: var(--dark);
   color: var(--pure-white);
   text-align: center;
   padding: 2rem 1rem;
+  margin-top: auto;
 }
 
-/* Responsividade */
+/* ==========================================================================
+   RESPONSIVIDADE (TABLET E CELULAR)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .register-container {
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Botões do menu alinhados na mesma linha no celular */
+  .menu-header {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 10px !important;
+    padding: 8px 15px 12px 15px !important;
+    scrollbar-width: none;
+  }
+
+  .menu-header::-webkit-scrollbar {
+    display: none;
+  }
+
+  .menu-header li {
+    flex-shrink: 0 !important;
+  }
+
+  .menu-header .icones {
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.45) !important;
+    border-radius: 50px !important;
+    padding: 10px 18px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  /* Botão Finalizar Cadastro arredondado para toque no celular */
+  .btn-register {
+    border-radius: 50px;
+    min-height: 52px;
+    box-shadow: 0 4px 12px rgba(7, 160, 207, 0.3);
+  }
+
+  .btn-register:active {
+    transform: scale(0.97);
+  }
+}
+
 @media (max-width: 600px) {
-  .nav-container {
-    flex-direction: column;
-    gap: 1rem;
+  .register-container {
+    margin: 1.25rem auto 2rem auto;
+    padding: 0 0.85rem;
   }
-  .nav-links a {
-    margin: 0 0.5rem;
-  }
+
   .form-row {
     grid-template-columns: 1fr;
     gap: 0;
   }
+
   .register-box {
-    padding: 1.5rem;
+    padding: 1.5rem 1.2rem;
+  }
+
+  .register-box h1 {
+    font-size: 1.55rem;
   }
 }

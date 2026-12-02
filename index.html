@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Táxi Pet Brasil - Transporte Seguro de Animais no Gama, Brasília</title>
     
-    <!-- Folhas de Estilo (CSS) -->
+    <!-- Folhas de Estilo (CSS) e Ícones -->
     <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
 </head>
 <body>
 
@@ -18,6 +19,11 @@
             <a href="index.html" class="logo-link">
                 <img class="logo" src="img/logo.png" alt="Logo Táxi Pet Brasil" width="200" height="100">
             </a>
+
+            <!-- Botão do Menu para Celular -->
+            <button class="menu-toggle" onclick="document.querySelector('.menu-header').classList.toggle('aberto')">
+                <i class="fa-solid fa-house"></i> Início
+            </button>
             
             <ul class="menu-header">
                 <li><a class="icones" href="index.html"><i class="fa-solid fa-house"></i> Início</a></li>
@@ -29,6 +35,8 @@
                 <li><a class="icones" href="contato.html"><i class="fa-solid fa-headset"></i> Contato</a></li>
                 <li><a class="icones" href="login.html"><i class="fa-solid fa-user-lock"></i> Entrar</a></li>
                 <li><a class="icones" href="pagamento.html"><i class="fa-solid fa-credit-card"></i> Pagamento</a></li>
+                  <li><a class="icones" href="servicos.html"><i class="fa-solid fa-concierge-bell"></i> Nossos Serviços</a></li>
+            </ul>
             </ul>
         </nav>
     </header>
@@ -112,7 +120,6 @@
     <footer class="site-footer">
         <p>&copy; 2026 Táxi Pet Brasil. Todos os direitos reservados.</p>
     </footer>
-
 
 </body>
 </html>
