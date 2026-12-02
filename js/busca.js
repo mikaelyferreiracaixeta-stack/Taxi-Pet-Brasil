@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const btnWhatsapp = document.querySelector(".btn-whatsapp");
     
     if (btnWhatsapp) {
-        const telefone = "5561999999999"; // Coloque seu número com 55 + 61
+        const telefone = "5561993076741";
         const mensagem = "Olá! Vi o site do Táxi Pet Brasil e gostaria de pedir um orçamento para o Gama/DF.";
         
         btnWhatsapp.href = `https://wa.me{telefone}?text=${encodeURIComponent(mensagem)}`;
